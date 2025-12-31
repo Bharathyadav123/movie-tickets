@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>UPI Payment</title>
+  <link rel="stylesheet" href="/css/payment.css">
+</head>
+<body>
+  <div class="pay-box">
+    <h2 class="pay-title">Pay with UPI</h2>
+
+    <div class="pay-grid">
+      <p>Show ID: <%= showId %></p>
+      <p>Name: <%= name %></p>
+      <p>Seats: <%= seats %></p>
+      <p>Amount: ₹ <%= amount %></p>
+      <p>UPI ID: <b><%= upiId %></b></p>
+    </div>
+
+    <div class="qr-wrap">
+      <img src="<%= qrDataUrl %>" alt="UPI QR">
+    </div>
+
+    <form method="POST" action="/confirm-payment">
+      <input type="hidden" name="showId" value="<%= showId %>">
+      <input type="hidden" name="name" value="<%= name %>">
+      <input type="hidden" name="seats" value="<%= seats %>">
+      <input type="hidden" name="amount" value="<%= amount %>">
+
+      <label>Enter UPI Transaction ID / UTR:</label>
+      <div class="form-row">
+        <input name="utr" required placeholder="Eg: 123456789012">
+        <button class="btn" type="submit">Confirm Ticket</button>
+      </div>
+
+      <div class="small">Note: Ticket will be confirmed after UTR submission (demo flow).</div>
+    </form>
+  </div>
+</body>
+</html>
+

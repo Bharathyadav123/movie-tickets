@@ -1,0 +1,87 @@
+body{
+  font-family: Arial, sans-serif;
+  background: #f5f7fb;
+  margin: 0;
+  padding: 30px;
+}
+
+.pay-box{
+  max-width: 520px;
+  margin: 0 auto;
+  background: #fff;
+  border-radius: 14px;
+  padding: 22px 22px 18px;
+  box-shadow: 0 8px 28px rgba(0,0,0,0.10);
+}
+
+.pay-title{
+  margin: 0 0 14px;
+  font-size: 24px;
+}
+
+.pay-grid{
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 6px;
+  margin-bottom: 14px;
+  color: #222;
+}
+
+.pay-grid p{
+  margin: 0;
+  line-height: 1.5;
+}
+
+.qr-wrap{
+  display: flex;
+  justify-content: center;
+  margin: 18px 0;
+}
+
+.qr-wrap img{
+  width: 260px;
+  max-width: 90%;
+  border: 1px solid #e6e6e6;
+  border-radius: 10px;
+  padding: 10px;
+  background: #fff;
+}
+
+.form-row{
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.form-row input{
+  flex: 1;
+  padding: 10px 12px;
+  border: 1px solid #d7dbe7;
+  border-radius: 10px;
+  outline: none;
+}
+
+.form-row input:focus{
+  border-color: #4f7cff;
+  box-shadow: 0 0 0 3px rgba(79,124,255,0.15);
+}
+
+.btn{
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+  background: #4f7cff;
+  color: #fff;
+  font-weight: 600;
+}
+
+.btn:hover{
+  background: #3d67e6;
+}
+
+.small{
+  margin-top: 10px;
+  font-size: 12px;
+  color: #666;
+}

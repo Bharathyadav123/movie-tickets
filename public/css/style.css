@@ -1,0 +1,395 @@
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #0f172a;
+  color: #e5e7eb;
+}
+
+.navbar,
+footer {
+  background: #020617 !important;
+}
+
+h1, h2,  {
+  color: #e5e7eb;
+}
+
+.card {
+  background: #020617;
+  border: 1px solid #1f2937;
+  color: #e5e7eb;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+}
+
+.card-img-top {
+  width: 100%;
+  height: 140px;      /* smaller like BookMyShow thumbnails */
+  object-fit: cover;  /* crop nicely, no stretch */
+  border-top-left-radius: 0.5rem;
+  border-top-right-radius: 0.5rem;
+}
+
+
+
+.btn-primary {
+  background: #2563eb;
+  border-color: #2563eb;
+}
+
+.btn-primary:hover {
+  background: #1d4ed8;
+}.
+
+.badge {
+  font-size: 0.75rem;
+}
+
+ntent: center;
+  cursor: pointer;
+}
+
+/* Seat layout container */
+.seat-layout {
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+/* Row label (A, B, C...) */
+.seat-row-label {
+  width: 24px;
+  font-weight: 600;
+  color: #6b7280;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Row wrapper: label + seats */
+.seat-row {
+  display: grid;
+  grid-template-columns: 24px repeat(10, 1fr); /* 10 seats per row */
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+/* Single seat box */
+.seat {
+  height: 28px;
+  border-radius: 6px;
+  border: 2px solid #16a34a; /* green border */
+  color: #16a34a;
+  font-size: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  background-color: #ffffff;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.seat input {
+  display: none;
+}
+
+/* States */
+.seat.available:hover {
+  background-color: #dcfce7;
+}
+
+.seat.selected {
+  background-color: #16a34a;
+  color: #ffffff;
+}
+
+.seat.booked {
+  border-color: #9ca3af;
+  color: #9ca3af;
+  cursor: not-allowed;
+  background-color: #e5e7eb;
+}
+
+/* Screen bar */
+.screen-bar {
+  width: 100%;
+  height: 32px;
+  margin: 18px 0 8px;
+  border-radius: 10px;
+  background: linear-gradient(to bottom, #dbeafe, #bfdbfe);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #1f2937;
+  font-weight: 600;
+  font-size: 0.8rem;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+}
+
+/* Legend under screen */
+.seat-legend {
+  font-size: 0.8rem;
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  margin-top: 8px;
+}
+
+.seat-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.legend-box {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+}
+
+.legend-available {
+  border: 2px solid #16a34a;
+}
+
+.legend-selected {
+  background-color: #16a34a;
+}
+
+.legend-sold {
+  background-color: #9ca3af;
+}
+
+.movie-poster {
+  width: 100%;
+  max-height: 250px;
+  object-fit: cover;
+}
+
+.movie-card {
+  max-width: 210px;      /* narrow card */
+  margin: 0 auto 1rem;
+}
+
+.movie-card-title {
+  color: #fbbf24;           /* bright amber */
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.movie-card-price {
+  color: #22c55e;           /* bright green */
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.movie-card-body {
+  background: #020617;      /* dark card bottom */
+  border-bottom-left-radius: 0.75rem;
+  border-bottom-right-radius: 0.75rem;
+}
+
+.section-title {
+  color: #000;          /* bright amber */
+  font-weight: 800;
+  font-size: 2.2rem;
+  letter-spacing: 0.05em;
+  text-shadow: 0 4px 16px rgba(0, 0, 0, 0.6);
+  margin-bottom: 1.5rem;
+}
+
+.section-title span {
+  border-bottom: 3px solid #2563eb; /* blue underline */
+  padding-bottom: 4px;
+}
+
+.page-title {
+  color: #fbbf24;          /* bright title */
+  font-weight: 800;
+  font-size: 2rem;
+}
+
+.movie-detail-text {
+  color: rgb(255,0,0);                               /* normal light text on dark */  
+}
+.movie-detail-label {
+  color: #f97316;          /* highlight label like 'Price:' */
+  font-weight: 700;
+}
+
+
+.movie-detail-text {
+  color: #111827;          /* dark text for light background */
+}
+
+.section-heading {
+  color: #f97316;              /* bright orange */
+  font-weight: 800;
+  font-size: 1.4rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+  text-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+  border-bottom: 3px solid #2563eb;  /* blue underline */
+  display: inline-block;
+  padding-bottom: 4px;
+}
+
+
+.show-meta {
+  font-size: 0.9rem;
+  margin-top: 4px;
+}
+
+.show-available {
+  color: #16a34a;          /* green */
+  font-weight: 600;
+}
+
+.show-booked {
+  color: #dc2626;          /* red */
+  font-weight: 600;
+}
+
+.success-card {
+  background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+  color: white;
+  border-radius: 16px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+  padding: 2rem;
+  text-align: center;
+}
+
+.success-icon {
+  font-size: 4rem;
+  color: #10b981;
+  margin-bottom: 1rem;
+}
+
+.success-detail {
+  font-size: 1.1rem;
+  margin: 0.5rem 0;
+  font-weight: 500;
+}
+
+.download-btn {
+  background: linear-gradient(135deg, #10b981, #059669);
+  border: none;
+  color: white;
+  padding: 0.75rem 2rem;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 1rem;
+  margin-top: 1rem;
+  box-shadow: 0 10px 20px rgba(16,185,129,0.3);
+  transition: transform 0.2s;
+}
+
+.download-btn:hover {
+  transform: translateY(-2px);
+}
+
+.total-price {
+  color: #facc15 !important;
+  font-size: 2rem;
+  font-weight: 900;
+  text-shadow: 0 4px 12px rgba(250, 204, 21, 0.5);
+}
+
+.date-strip {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 6px 2px;
+}
+
+.date-pill {
+  text-decoration: none;
+  min-width: 70px;
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+  padding: 10px 10px;
+  background: #ffffff;
+  color: #111827;
+  text-align: center;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.08);
+}
+
+.date-pill .date-day {
+  font-size: 0.75rem;
+  color: #6b7280;
+  font-weight: 700;
+}
+
+.date-pill .date-num {
+  font-size: 1.2rem;
+  font-weight: 900;
+  line-height: 1.1;
+}
+
+.date-pill .date-mon {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #6b7280;
+}
+
+.date-pill.active {
+  background: #e11d48;      /* BookMyShow-like red */
+  border-color: #e11d48;
+  color: #ffffff;
+}
+
+.date-pill.active .date-day,
+.date-pill.active .date-mon {
+  color: #ffe4e6;
+}
+.date-pill.disabled {
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+/* Make subtitle (date, time, price) visible on dark card */
+.movie-card small,
+.movie-card .subtitle,
+.movie-card .show-info,
+.movie-card .movie-meta,
+.movie-card p {
+  color: #ffffff !important;
+  opacity: 1 !important;
+}
+
+/* ================================
+   Fix: Show date/time/price visible
+   ================================ */
+
+/* 1) If Bootstrap text-muted is used */
+.text-muted,
+small.text-muted,
+p.text-muted,
+span.text-muted {
+  --bs-text-opacity: 1 !important;  /* Bootstrap uses this for opacity */
+  color: #ffffff !important;
+  opacity: 1 !important;
+}
+
+/* 2) Common tags used for the subtitle line */
+.movie-card small,
+.movie-card p,
+.movie-card span,
+.movie-header small,
+.movie-header p,
+.movie-header span,
+.show-meta,
+.show-details,
+.show-subtitle {
+  color: #ffffff !important;
+  opacity: 1 !important;
+}
+
+/* 3) Last resort: force all text inside the dark banner/card */
+.movie-card,
+.movie-header {
+  color: #ffffff !important;
+}
+.movie-card *,
+.movie-header * {
+  color: #ffffff !important;
+  opacity: 1 !important;
+}

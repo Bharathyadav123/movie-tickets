@@ -1,0 +1,65 @@
+<%- include('partials/header') %>
+
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <div class="success-card">
+        <div class="success-icon">🎫</div>
+        <h2 class="mb-4 section-heading">Booking Confirmed!</h2>
+        
+        <div class="mb-3">
+          <span class="success-detail">Booking ID: <strong>#<%= booking.id %></strong></span>
+        </div>
+        <div class="mb-3">
+          <span class="success-detail">Name: <strong><%= booking.customer_name %></strong></span>
+        </div>
+        <div class="mb-3">
+          <span class="success-detail">Movie: <strong><%= booking.title %></strong></span>
+        </div>
+        <div class="mb-3">
+          <span class="success-detail">Show: <strong><%= booking.show_time.toLocaleString() %></strong></span>
+        </div>
+        <div class="mb-3">
+          <span class="success-detail">Seats: <strong><%= booking.seats %></strong></span>
+        </div>
+        <% if (booking.seat_labels) { %>
+          <div class="mb-3">
+            <span class="success-detail">Seat Numbers: <strong><%= booking.seat_labels %></strong></span>
+          </div>
+        <% } %>
+        <div class="mb-3">
+        <span class="total-price">₹ <%= (booking.seats * booking.price).toLocaleString() %></span>
+        </div>
+
+        <div class="mb-4">
+          <small>Booked at: <%= booking.booked_at.toLocaleString() %></small>
+        </div>
+
+        <button class="download-btn" onclick="downloadTicket()">
+          📥 Download Ticket
+        </button>
+        <a href="/" class="btn btn-outline-light mt-3">← Back to Home</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CDNs for PDF download -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<script>
+async function downloadTicket() {
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF();
+  
+  const ticketCard = document.querySelector('.success-card');
+  const canvas = await html2canvas(ticketCard, { scale: 2 });
+  
+  const imgData = canvas.toDataURL('image/png');
+  doc.addImage(imgData, 'PNG', 10, 10, 190, 100);
+  doc.save('movie-ticket-<%= booking.id %>.pdf');
+}
+</script>
+
+<%- include('partials/footer') %>

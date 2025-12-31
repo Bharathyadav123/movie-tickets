@@ -1,0 +1,63 @@
+<%- include('partials/header') %>
+
+<h2 class="mb-3 page-title"%><%= movie.title %></h2>
+<div class="row">
+  <div class="col-md-12 mb-3">
+    <img src="<%= movie.poster_url %>" class="img-fluid rounded mb-3 movie-poster" alt="<%= movie.title %> poster">
+      </div>
+       <div class="col-md-12">
+       <p class="movie-detail-text"><%= movie.description %></p>
+       <p class="movie-detail-text">
+      <span class="movie-detail-label">Price:</span>
+      ₹ <%= movie.price %> per seat
+    </p>
+    <h4 class="section-heading">Select Date</h4>
+
+  <div class="date-strip mb-3">
+  <% dates.forEach(function(d) { %>
+
+    <% if (d.hasShows) { %>
+      <a class="date-pill <%= selectedDate === d.iso ? 'active' : '' %>"
+         href="/movie/<%= movie.id %>?date=<%= d.iso %>">
+        <div class="date-day"><%= d.label %></div>
+        <div class="date-num"><%= d.day %></div>
+        <div class="date-mon"><%= d.mon %></div>
+      </a>
+    <% } else { %>
+      <div class="date-pill disabled">
+        <div class="date-day"><%= d.label %></div>
+        <div class="date-num"><%= d.day %></div>
+        <div class="date-mon"><%= d.mon %></div>
+      </div>
+    <% } %>
+
+  <% }) %>
+</div>
+
+<h4 class="section-heading">Available Shows</h4>
+
+<% if (!selectedDate) { %>
+  <div class="alert alert-info">Please select a date to see show times.</div>
+<% } else if (shows.length === 0) { %>
+  <div class="alert alert-warning">No shows available for <%= selectedDate %>.</div>
+<% } else { %>
+  <!-- your existing shows list UI -->
+  <ul class="list-group">
+    <% shows.forEach(function(show){ %>
+      <li class="list-group-item d-flex justify-content-between align-items-center">
+        <div>
+          <div><strong><%= show.show_time.toLocaleString() %></strong></div>
+          <div class="show-meta">
+            <span class="show-available">Available: <%= show.available_seats %></span>,
+            <span class="show-booked">Booked: <%= show.booked_seats %></span>
+          </div>
+        </div>
+        <a href="/book/<%= show.id %>" class="btn btn-sm btn-success">Book</a>
+      </li>
+    <% }) %>
+  </ul>
+<% } %>
+
+     
+
+<%- include('partials/footer') %>
